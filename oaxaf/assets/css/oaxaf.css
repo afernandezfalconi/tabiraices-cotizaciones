@@ -122,6 +122,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .fav-enlace { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .7rem; border-radius: var(--radio-full); color: rgba(255, 255, 255, .85); font-size: .9rem; font-weight: 600; }
 .fav-enlace:hover { background: rgba(255, 255, 255, .12); color: var(--blanco); }
+.fav-enlace svg { flex: none; }
 .fav-conteo {
   min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--radio-full);
   background: var(--amarillo); color: var(--azul-900);
@@ -143,9 +144,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 900px) {
   .nav { display: flex; }
   .menu-btn { display: none; }
-  .cabecera__sede { display: block; }
   .cabecera__logo img { height: 44px; }
 }
+@media (min-width: 1400px) { .cabecera__sede { display: block; } }
 
 /* ==================== HERO ==================== */
 .hero {
@@ -411,6 +412,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .mapa__pin { color: var(--azul); }
 .mapa__texto { font-size: .9rem; color: var(--gris); }
+
+/* ==================== DIRECTORIO DE ASESORES ==================== */
+.rejilla-asesores { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tarjeta-asesor {
+  display: flex; flex-direction: column; padding: 1.3rem;
+  background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); box-shadow: var(--sombra);
+}
+.tarjeta-asesor .asesor { margin-top: 0; padding-top: 0; border-top: 0; }
+.tarjeta-asesor .tarjeta__datos { margin-bottom: 1.1rem; border-top: 0; padding-top: 0; }
+.tarjeta-asesor > p { margin-bottom: .6rem; font-size: .88rem; }
 
 /* ==================== PLANES ==================== */
 .planes { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }

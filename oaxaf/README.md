@@ -13,12 +13,16 @@ lo que está en esta carpeta es exactamente lo que se publica.
 | Ficha | `propiedad.html?id=ox-001` | Galería, ficha técnica, amenidades, asesor y similares |
 | Guardados | `favoritos.html` | Propiedades marcadas con el corazón (localStorage) |
 | Publicar | `publicar.html` | Planes y formulario que entrega el alta por WhatsApp |
+| Asesores | `asesores.html` | Directorio armado desde el catálogo, con la cartera de cada asesor |
+| 404 | `404.html` | Página de error que Cloudflare Pages sirve sola |
 
 ## Cómo está armado
 
 ```
 oaxaf/
-├── index.html · propiedades.html · propiedad.html · favoritos.html · publicar.html
+├── index.html · propiedades.html · propiedad.html · favoritos.html
+├── publicar.html · asesores.html · 404.html
+├── sitemap.xml · robots.txt
 └── assets/
     ├── css/oaxaf.css      # hoja única, escrita a mano
     ├── js/datos.js        # catálogo de propiedades (fuente de datos)
@@ -27,7 +31,25 @@ oaxaf/
 ```
 
 `oaxaf.js` decide qué inicializar según `data-pagina` en el `<body>`, así que un
-solo archivo sirve a las cinco páginas.
+solo archivo sirve a todas las páginas.
+
+## Buscar y contactar
+
+- **La búsqueda vive en la URL.** Filtros, orden y búsqueda por texto se
+  reescriben en la query string: `propiedades.html?ciudad=Huatulco&operacion=venta`
+  o `?asesor=Marisol%20Ram%C3%ADrez` abren ya filtrado.
+- **Favoritos en `localStorage`**, con el conteo en el encabezado.
+- **Simulador de crédito** en las fichas de venta y preventa: amortización
+  francesa con enganche, plazo y tasa editables. Es una estimación y la ficha
+  lo dice; no incluye seguros ni gastos notariales.
+
+## SEO
+
+- `sitemap.xml` lista las páginas fijas y una entrada por propiedad. **Se
+  regenera a mano** cuando cambia el catálogo.
+- `robots.txt` apunta al sitemap.
+- La portada declara la organización en JSON-LD; cada ficha inyecta su
+  `RealEstateListing` con precio, superficie y dirección.
 
 ## Paleta
 
@@ -51,7 +73,10 @@ suficiente para texto pequeño sobre blanco.
       el enlace flotante y el pie de cada HTML (`5219581234567`).
 - [ ] Sustituir el catálogo de `assets/js/datos.js` por propiedades reales.
 - [ ] Cambiar las ilustraciones de `assets/img/props/` por fotografías.
-- [ ] Ajustar el dominio en `<link rel="canonical">` y `og:url` de cada página.
+- [ ] Ajustar el dominio en `<link rel="canonical">` y `og:url` de cada página,
+      y en `sitemap.xml` y `robots.txt`.
+- [ ] Revisar la tasa de referencia del simulador (`value="11.5"` en
+      `montarSimulador`) cuando cambie el mercado.
 
 ## Datos: de archivo a API
 

@@ -17,6 +17,9 @@ salida.
 - `propiedad.html` — Ficha individual (`?id=ox-001`)
 - `favoritos.html` — Guardados del visitante
 - `publicar.html` — Planes y alta de propiedad
+- `asesores.html` — Directorio de asesores
+- `404.html` — Página de error
+- `sitemap.xml` · `robots.txt` — SEO, se regeneran a mano
 - `assets/css/oaxaf.css` — Hoja única con los tokens de la paleta
 - `assets/js/datos.js` — Catálogo de propiedades
 - `assets/js/oaxaf.js` — Toda la lógica del sitio
@@ -32,6 +35,9 @@ salida.
    el HTML: si aparece en pantalla, salió del catálogo.
 6. **`oaxaf.js` se ramifica por `data-pagina`** del `<body>`; funciones nuevas
    se enganchan ahí, no con archivos por página.
+7. **Al agregar o quitar propiedades, regenerar `sitemap.xml`.**
+8. **Nada de cifras que mezclen venta y renta** en un mismo dato: un "desde
+   $11,000" junto a casas de millones confunde más de lo que informa.
 
 ## Paleta
 

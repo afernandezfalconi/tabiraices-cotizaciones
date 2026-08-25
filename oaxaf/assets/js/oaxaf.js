@@ -56,6 +56,11 @@
     return null;
   }
 
+  /* Iniciales para el avatar del asesor: "Ana Lucía Pérez" -> "AL". */
+  function iniciales(nombre) {
+    return nombre.split(' ').map(function (n) { return n[0]; }).slice(0, 2).join('');
+  }
+
   var ICONOS = {
     pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
     cama: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 17v-5h20v5M2 17v3M22 17v3M4 12V7h16v5M8 12V9h4v3"/></svg>',
@@ -260,6 +265,7 @@
       operacion: p.get('operacion') || '',
       tipo: p.get('tipo') ? p.get('tipo').split(',').filter(Boolean) : [],
       ciudad: p.get('ciudad') || '',
+      asesor: p.get('asesor') || '',
       precioMin: enteros('precioMin'),
       precioMax: enteros('precioMax'),
       recamaras: enteros('recamaras'),
@@ -274,6 +280,7 @@
     if (estado.operacion) { p.set('operacion', estado.operacion); }
     if (estado.tipo.length) { p.set('tipo', estado.tipo.join(',')); }
     if (estado.ciudad) { p.set('ciudad', estado.ciudad); }
+    if (estado.asesor) { p.set('asesor', estado.asesor); }
     if (estado.precioMin) { p.set('precioMin', estado.precioMin); }
     if (estado.precioMax) { p.set('precioMax', estado.precioMax); }
     if (estado.recamaras) { p.set('recamaras', estado.recamaras); }
@@ -290,6 +297,7 @@
       if (estado.operacion && p.operacion !== estado.operacion) { return false; }
       if (estado.tipo.length && estado.tipo.indexOf(p.tipo) === -1) { return false; }
       if (estado.ciudad && p.ciudad !== estado.ciudad) { return false; }
+      if (estado.asesor && p.asesor.nombre !== estado.asesor) { return false; }
       if (estado.precioMin && p.precio < estado.precioMin) { return false; }
       if (estado.precioMax && p.precio > estado.precioMax) { return false; }
       if (estado.recamaras && p.recamaras < estado.recamaras) { return false; }
@@ -333,6 +341,7 @@
       partes.push(estado.tipo.length === 1 ? nombreTipo(estado.tipo[0]) + 's' : 'Propiedades');
       if (estado.operacion) { partes.push('en ' + nombreOperacion(estado.operacion).toLowerCase()); }
       if (estado.ciudad) { partes.push('en ' + estado.ciudad); }
+      if (estado.asesor) { partes.push('de ' + estado.asesor); }
       elTitulo.textContent = partes.join(' ');
       elConteo.textContent = total + (total === 1 ? ' resultado' : ' resultados');
       document.title = elTitulo.textContent + ' | OAXAF';
@@ -349,6 +358,7 @@
       if (estado.operacion) { agrega(nombreOperacion(estado.operacion), 'operacion'); }
       estado.tipo.forEach(function (t) { agrega(nombreTipo(t), 'tipo', t); });
       if (estado.ciudad) { agrega(estado.ciudad, 'ciudad'); }
+      if (estado.asesor) { agrega('Asesor: ' + estado.asesor, 'asesor'); }
       if (estado.precioMin) { agrega('Desde ' + moneda.format(estado.precioMin), 'precioMin'); }
       if (estado.precioMax) { agrega('Hasta ' + moneda.format(estado.precioMax), 'precioMax'); }
       if (estado.recamaras) { agrega(estado.recamaras + '+ recámaras', 'recamaras'); }
@@ -467,7 +477,7 @@
       if (!boton) { return; }
 
       if (boton.id === 'limpiar-todo') {
-        estado = { q: '', operacion: '', tipo: [], ciudad: '', precioMin: '', precioMax: '', recamaras: '', amenidades: [], orden: estado.orden };
+        estado = { q: '', operacion: '', tipo: [], ciudad: '', asesor: '', precioMin: '', precioMax: '', recamaras: '', amenidades: [], orden: estado.orden };
       } else {
         var campo = boton.getAttribute('data-quitar');
         var valor = boton.getAttribute('data-valor');
@@ -589,7 +599,6 @@
       '</section>';
 
     /* --- Panel del asesor --- */
-    var iniciales = p.asesor.nombre.split(' ').map(function (n) { return n[0]; }).slice(0, 2).join('');
     var favorito = esFavorito(p.id);
     var mensaje = 'Hola, me interesa la propiedad ' + p.id + ' — ' + p.titulo +
       ' (' + moneda.format(p.precio) + '). ¿Sigue disponible?';
@@ -598,14 +607,23 @@
       '<p class="panel-asesor__precio">' + precioTexto(p) + '</p>' +
       '<p class="ayuda">Clave ' + escapar(p.id.toUpperCase()) + ' · Publicada el ' + escapar(fechaLarga(p.publicado)) + '</p>' +
       '<div class="asesor">' +
-        '<span class="asesor__avatar">' + escapar(iniciales) + '</span>' +
-        '<span><strong>' + escapar(p.asesor.nombre) + '</strong><span>' + escapar(p.asesor.agencia) + '</span></span>' +
+        '<span class="asesor__avatar">' + escapar(iniciales(p.asesor.nombre)) + '</span>' +
+        '<span><strong>' + escapar(p.asesor.nombre) + '</strong>' +
+          '<span><a href="propiedades.html?asesor=' + encodeURIComponent(p.asesor.nombre) + '">' + escapar(p.asesor.agencia) + ' · ver su cartera</a></span></span>' +
       '</div>' +
       '<a class="btn btn--sol btn--bloque" href="https://wa.me/' + p.asesor.telefono + '?text=' + encodeURIComponent(mensaje) + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>' +
       '<button type="button" class="btn btn--linea btn--bloque" data-fav="' + escapar(p.id) + '" aria-pressed="' + favorito + '" style="margin-top:.6rem">' +
         ICONOS.corazon + 'Guardar propiedad</button>' +
       '<button type="button" class="btn btn--linea btn--bloque" id="compartir" style="margin-top:.6rem">Compartir</button>' +
       '<p class="ayuda" style="margin-top:1rem">Agenda tu visita sin costo. Verificamos documentos antes de cualquier anticipo.</p>';
+
+    if (p.operacion !== 'renta') {
+      montarSimulador(p);
+    } else {
+      var cajaSim = document.getElementById('simulador');
+      if (cajaSim) { cajaSim.classList.add('oculto'); } // una renta no se financia
+    }
+    datosEstructurados(p);
 
     var compartir = document.getElementById('compartir');
     compartir.addEventListener('click', function () {
@@ -630,6 +648,172 @@
       } else {
         similares.closest('section').classList.add('oculto');
       }
+    }
+  }
+
+  /* ==================== SIMULADOR DE CRÉDITO ====================
+     Cálculo de mensualidad con la fórmula de amortización francesa, la
+     que usan bancos e Infonavit. Es una estimación: no incluye seguros,
+     comisión por apertura ni gastos notariales, y así se dice en pantalla
+     para que nadie tome este número como cotización. */
+
+  function mensualidad(monto, tasaAnual, anios) {
+    var i = tasaAnual / 100 / 12;
+    var n = anios * 12;
+    if (i === 0) { return monto / n; }
+    return monto * i / (1 - Math.pow(1 + i, -n));
+  }
+
+  function montarSimulador(p) {
+    var caja = document.getElementById('simulador');
+    if (!caja) { return; }
+
+    caja.innerHTML = '' +
+      '<h2>Simula tu crédito</h2>' +
+      '<div class="rejilla-campos rejilla-campos--3">' +
+        '<label class="campo"><span>Enganche</span>' +
+          '<select id="sim-enganche">' +
+            '<option value="10">10 %</option>' +
+            '<option value="20" selected>20 %</option>' +
+            '<option value="30">30 %</option>' +
+            '<option value="40">40 %</option>' +
+          '</select></label>' +
+        '<label class="campo"><span>Plazo</span>' +
+          '<select id="sim-plazo">' +
+            '<option value="10">10 años</option>' +
+            '<option value="15">15 años</option>' +
+            '<option value="20" selected>20 años</option>' +
+            '<option value="25">25 años</option>' +
+          '</select></label>' +
+        '<label class="campo"><span>Tasa anual</span>' +
+          '<input type="number" id="sim-tasa" value="11.5" min="1" max="30" step="0.1" inputmode="decimal"></label>' +
+      '</div>' +
+      '<div class="ficha" id="sim-resultado"></div>' +
+      '<p class="ayuda">Estimación con amortización francesa. No incluye seguros, comisión por apertura ni gastos notariales; el banco puede pedir un enganche mayor.</p>';
+
+    var campos = [
+      document.getElementById('sim-enganche'),
+      document.getElementById('sim-plazo'),
+      document.getElementById('sim-tasa'),
+    ];
+    var resultado = document.getElementById('sim-resultado');
+
+    function recalcular() {
+      var enganchePct = Number(campos[0].value);
+      var anios = Number(campos[1].value);
+      var tasa = Number(campos[2].value);
+
+      if (!tasa || tasa <= 0) {
+        resultado.innerHTML = '<div class="ficha__dato"><strong>—</strong><span>Escribe una tasa válida</span></div>';
+        return;
+      }
+
+      var enganche = p.precio * enganchePct / 100;
+      var credito = p.precio - enganche;
+      var pago = mensualidad(credito, tasa, anios);
+
+      resultado.innerHTML =
+        '<div class="ficha__dato"><strong>' + moneda.format(Math.round(pago)) + '</strong><span>Pago mensual estimado</span></div>' +
+        '<div class="ficha__dato"><strong>' + moneda.format(Math.round(enganche)) + '</strong><span>Enganche</span></div>' +
+        '<div class="ficha__dato"><strong>' + moneda.format(Math.round(credito)) + '</strong><span>Monto a financiar</span></div>';
+    }
+
+    for (var i = 0; i < campos.length; i++) {
+      campos[i].addEventListener('input', recalcular);
+      campos[i].addEventListener('change', recalcular);
+    }
+    recalcular();
+  }
+
+  /* Ficha en JSON-LD para que Google entienda la publicación. Se inyecta
+     al vuelo porque el HTML es el mismo para todas las propiedades. */
+  function datosEstructurados(p) {
+    var ficha = {
+      '@context': 'https://schema.org',
+      '@type': 'RealEstateListing',
+      name: p.titulo,
+      description: p.descripcion,
+      url: window.location.href,
+      datePosted: p.publicado,
+      image: window.location.origin + '/assets/img/props/' + p.fotos[0],
+      offers: {
+        '@type': 'Offer',
+        price: p.precio,
+        priceCurrency: p.moneda,
+        availability: 'https://schema.org/InStock',
+        seller: { '@type': 'RealEstateAgent', name: p.asesor.agencia },
+      },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: p.referencia.calle,
+        addressLocality: p.ciudad,
+        addressRegion: 'Oaxaca',
+        addressCountry: 'MX',
+      },
+    };
+    if (p.recamaras) { ficha.numberOfBedrooms = p.recamaras; }
+    if (p.banos) { ficha.numberOfBathroomsTotal = p.banos; }
+    if (p.construccion || p.terreno) {
+      ficha.floorSize = { '@type': 'QuantitativeValue', value: p.construccion || p.terreno, unitCode: 'MTK' };
+    }
+
+    var script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(ficha);
+    document.head.appendChild(script);
+  }
+
+  /* ==================== PÁGINA: ASESORES ==================== */
+
+  function iniciarAsesores() {
+    var rejilla = document.getElementById('rejilla-asesores');
+    if (!rejilla) { return; }
+
+    /* El directorio se arma desde el catálogo: un asesor existe si tiene
+       propiedades publicadas, nunca por una lista aparte que se desfase. */
+    var porNombre = {};
+    for (var i = 0; i < propiedades.length; i++) {
+      var a = propiedades[i].asesor;
+      if (!porNombre[a.nombre]) {
+        porNombre[a.nombre] = { nombre: a.nombre, agencia: a.agencia, telefono: a.telefono, propiedades: [], ciudades: [] };
+      }
+      var ficha = porNombre[a.nombre];
+      ficha.propiedades.push(propiedades[i]);
+      if (ficha.ciudades.indexOf(propiedades[i].ciudad) === -1) { ficha.ciudades.push(propiedades[i].ciudad); }
+    }
+
+    var lista = Object.keys(porNombre).map(function (n) { return porNombre[n]; })
+      .sort(function (a, b) { return b.propiedades.length - a.propiedades.length; });
+
+    rejilla.innerHTML = lista.map(function (a) {
+      var mensaje = 'Hola ' + a.nombre + ', te escribo desde OAXAF. Quiero información sobre las propiedades que manejas.';
+
+      /* Un "desde $X" mezclando venta y renta engaña: mejor el desglose. */
+      var porOperacion = [];
+      ['venta', 'renta', 'preventa'].forEach(function (op) {
+        var n = a.propiedades.filter(function (p) { return p.operacion === op; }).length;
+        if (n) { porOperacion.push(n + ' en ' + op); }
+      });
+      return '' +
+        '<article class="tarjeta-asesor">' +
+          '<div class="asesor">' +
+            '<span class="asesor__avatar">' + escapar(iniciales(a.nombre)) + '</span>' +
+            '<span><strong>' + escapar(a.nombre) + '</strong><span>' + escapar(a.agencia) + '</span></span>' +
+          '</div>' +
+          '<p class="tenue">' + escapar(a.ciudades.join(' · ')) + '</p>' +
+          '<div class="tarjeta__datos">' +
+            '<span>' + a.propiedades.length + (a.propiedades.length === 1 ? ' propiedad' : ' propiedades') + '</span>' +
+            '<span>' + escapar(porOperacion.join(' · ')) + '</span>' +
+          '</div>' +
+          '<a class="btn btn--mar btn--bloque" href="propiedades.html?asesor=' + encodeURIComponent(a.nombre) + '">Ver su cartera</a>' +
+          '<a class="btn btn--linea btn--bloque" style="margin-top:.6rem" href="https://wa.me/' + a.telefono + '?text=' + encodeURIComponent(mensaje) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+        '</article>';
+    }).join('');
+
+    var total = document.getElementById('conteo-asesores');
+    if (total) {
+      total.textContent = lista.length + (lista.length === 1 ? ' asesor activo' : ' asesores activos') +
+        ' en ' + propiedades.length + ' propiedades';
     }
   }
 
@@ -722,5 +906,6 @@
   if (pagina === 'propiedades') { iniciarResultados(); }
   if (pagina === 'propiedad') { iniciarDetalle(); }
   if (pagina === 'favoritos') { pintarFavoritos(); }
+  if (pagina === 'asesores') { iniciarAsesores(); }
   if (pagina === 'publicar') { iniciarPublicar(); }
 })();
