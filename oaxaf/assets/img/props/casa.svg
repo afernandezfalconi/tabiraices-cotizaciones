@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Ilustración de la propiedad">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DFF3F9"/><stop offset="1" stop-color="#FCE59A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#cielo)"/>
+  <circle cx="985" cy="150" r="62" fill="#FFD758" opacity=".9"/>
+  <path d="M0 600h1200v200H0z" fill="#FCE59A"/>
+  <path d="M300 600V360l260-170 260 170v240z" fill="#fff"/>
+  <path d="M250 380 560 165 870 380" fill="none" stroke="#218DAE" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="500" y="452" width="120" height="148" rx="8" fill="#218DAE"/>
+  <rect x="360" y="430" width="96" height="96" rx="8" fill="#2BBBD7"/>
+  <rect x="664" y="430" width="96" height="96" rx="8" fill="#2BBBD7"/>
+</svg>

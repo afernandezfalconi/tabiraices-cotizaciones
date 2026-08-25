@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OAXAF | Marketplace inmobiliario de Oaxaca — casas, terrenos y departamentos</title>
+<meta name="description" content="Casas, departamentos, terrenos y villas en venta y renta en Puerto Escondido, Huatulco, Mazunte y Oaxaca de Juárez. Asesores locales verificados.">
+<meta name="theme-color" content="#0B3C4E">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="canonical" href="https://oaxaf.pages.dev/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OAXAF">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="OAXAF | Marketplace inmobiliario de Oaxaca — casas, terrenos y departamentos">
+<meta property="og:description" content="Casas, departamentos, terrenos y villas en venta y renta en Puerto Escondido, Huatulco, Mazunte y Oaxaca de Juárez. Asesores locales verificados.">
+<meta property="og:url" content="https://oaxaf.pages.dev/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/oaxaf.css">
+</head>
+<body data-pagina="portada">
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="cabecera__logo" href="index.html">
+      <img src="assets/img/logo-oaxaf-blanco.svg" alt="OAXAF" width="320" height="80">
+      <span class="cabecera__sede">Marketplace inmobiliario de Oaxaca</span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="propiedades.html">Propiedades</a>
+        <a href="propiedades.html?operacion=venta">Comprar</a>
+        <a href="propiedades.html?operacion=renta">Rentar</a>
+        <a href="publicar.html">Publicar</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <a class="fav-enlace" href="favoritos.html" aria-label="Propiedades guardadas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.4 12 20 12 20Z"/></svg>
+        <span class="fav-conteo" data-fav-conteo aria-hidden="true">0</span>
+      </a>
+      <a class="btn btn--sol btn--sm" href="publicar.html">Publicar</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu-movil" id="menu-movil">
+    <nav class="contenedor" aria-label="Principal móvil">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="propiedades.html">Propiedades</a>
+        <a href="propiedades.html?operacion=venta">Comprar</a>
+        <a href="propiedades.html?operacion=renta">Rentar</a>
+        <a href="favoritos.html">Guardados</a>
+      <a class="btn btn--sol" href="publicar.html">Publicar propiedad</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== HERO + BUSCADOR ==================== -->
+<section class="hero">
+  <div class="contenedor">
+    <div class="hero__cima">
+      <div>
+        <span class="hero__sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Costa, Valles y Sierra de Oaxaca</span>
+        <h1>Encuentra tu lugar en <em>Oaxaca</em></h1>
+        <p class="hero__intro">Casas, departamentos, terrenos y villas publicados por asesores locales verificados. Busca por zona, compara precios y contacta directo al asesor — sin intermediarios de más.</p>
+      </div>
+      <div class="hero__arte" aria-hidden="true">
+        <img src="assets/img/props/villa.svg" alt="" width="1200" height="800" fetchpriority="high">
+        <div class="hero__tarjeta">
+          <i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></i>
+          <span><strong>Documentos revisados</strong><span>antes de publicar cada ficha</span></span>
+        </div>
+      </div>
+    </div>
+
+    <form class="buscador" id="buscador" action="propiedades.html" method="get" role="search">
+      <input type="hidden" name="operacion" value="venta">
+      <div class="buscador__ops" role="group" aria-label="Tipo de operación">
+        <button type="button" class="buscador__op" data-operacion="venta" aria-pressed="true">Comprar</button>
+        <button type="button" class="buscador__op" data-operacion="renta" aria-pressed="false">Rentar</button>
+        <button type="button" class="buscador__op" data-operacion="preventa" aria-pressed="false">Preventa</button>
+      </div>
+
+      <div class="buscador__campos">
+        <label class="campo">
+          <span>¿Dónde buscas?</span>
+          <input type="search" name="q" placeholder="Zicatela, Mazunte, Centro Histórico…" autocomplete="off">
+        </label>
+        <label class="campo">
+          <span>Tipo</span>
+          <select name="tipo">
+            <option value="">Todos</option>
+            <option value="casa">Casa</option>
+            <option value="departamento">Departamento</option>
+            <option value="terreno">Terreno</option>
+            <option value="villa">Villa</option>
+            <option value="local">Local</option>
+            <option value="oficina">Oficina</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span>Precio máximo</span>
+          <select name="precioMax">
+            <option value="">Sin límite</option>
+            <option value="30000">Hasta $30,000 (renta)</option>
+            <option value="1500000">Hasta $1.5 M</option>
+            <option value="3000000">Hasta $3 M</option>
+            <option value="6000000">Hasta $6 M</option>
+            <option value="12000000">Hasta $12 M</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn--sol">Buscar</button>
+      </div>
+    </form>
+
+    <div class="hero__cifras">
+      <div class="hero__cifra"><strong data-total-propiedades>—</strong><span>propiedades publicadas</span></div>
+      <div class="hero__cifra"><strong>9</strong><span>zonas de Oaxaca</span></div>
+      <div class="hero__cifra"><strong>100%</strong><span>documentos revisados</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CATEGORÍAS ==================== -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="seccion__cabeza">
+      <div>
+        <span class="antetitulo">Explora</span>
+        <h2>¿Qué estás buscando?</h2>
+      </div>
+      <a class="btn btn--linea" href="propiedades.html">Ver todo el catálogo</a>
+    </div>
+    <div class="categorias">
+      <a class="categoria" href="propiedades.html?tipo=casa"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Casas<small data-conteo-tipo="casa">—</small></span></a>
+      <a class="categoria" href="propiedades.html?tipo=departamento"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h9v17"/><path d="M13 10h7v11"/><path d="M7 8h2M7 12h2M7 16h2M16 14h2M16 18h2"/></svg><span>Departamentos<small data-conteo-tipo="departamento">—</small></span></a>
+      <a class="categoria" href="propiedades.html?tipo=terreno"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 9-5 9 5-9 5z"/><path d="M3 12v5l9 5 9-5v-5"/></svg><span>Terrenos<small data-conteo-tipo="terreno">—</small></span></a>
+      <a class="categoria" href="propiedades.html?tipo=villa"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20v-9h14v9"/><path d="M4 11 12 5l8 6"/><path d="M9 20v-5h6v5"/></svg><span>Villas<small data-conteo-tipo="villa">—</small></span></a>
+      <a class="categoria" href="propiedades.html?tipo=local"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v11H4z"/><path d="M4 9 6 4h12l2 5"/><path d="M9 20v-6h6v6"/></svg><span>Locales<small data-conteo-tipo="local">—</small></span></a>
+      <a class="categoria" href="propiedades.html?tipo=oficina"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3h12v18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M3 21h18"/></svg><span>Oficinas<small data-conteo-tipo="oficina">—</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DESTACADAS ==================== -->
+<section class="seccion seccion--blanca">
+  <div class="contenedor">
+    <div class="seccion__cabeza">
+      <div>
+        <span class="antetitulo">Selección OAXAF</span>
+        <h2>Propiedades destacadas</h2>
+        <p>Las fichas con documentación revisada y visita disponible esta semana.</p>
+      </div>
+      <a class="btn btn--linea" href="propiedades.html">Ver más</a>
+    </div>
+    <div class="rejilla" id="destacadas"></div>
+  </div>
+</section>
+
+<!-- ==================== ZONAS ==================== -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="seccion__cabeza">
+      <div>
+        <span class="antetitulo">Dónde</span>
+        <h2>Zonas con más movimiento</h2>
+        <p>Del Pacífico a los Valles Centrales, con asesores que viven y operan en cada zona.</p>
+      </div>
+    </div>
+    <div class="zonas">
+      <a class="zona" href="propiedades.html?ciudad=Puerto+Escondido">
+        <span class="zona__marco"><img src="assets/img/props/playa.svg" alt="" loading="lazy" width="1200" height="800"></span>
+        <span class="zona__texto"><strong>Puerto Escondido</strong><span>Zicatela, La Punta, Carrizalillo · <span data-conteo-zona="Puerto Escondido">—</span></span></span>
+      </a>
+      <a class="zona" href="propiedades.html?ciudad=Huatulco">
+        <span class="zona__marco"><img src="assets/img/props/penthouse.svg" alt="" loading="lazy" width="1200" height="800"></span>
+        <span class="zona__texto"><strong>Huatulco</strong><span>La Crucecita, Chahué, Tangolunda · <span data-conteo-zona="Huatulco">—</span></span></span>
+      </a>
+      <a class="zona" href="propiedades.html?ciudad=Mazunte">
+        <span class="zona__marco"><img src="assets/img/props/casa.svg" alt="" loading="lazy" width="1200" height="800"></span>
+        <span class="zona__texto"><strong>Mazunte</strong><span>Costa de la Reserva · <span data-conteo-zona="Mazunte">—</span></span></span>
+      </a>
+      <a class="zona" href="propiedades.html?ciudad=Oaxaca+de+Juárez">
+        <span class="zona__marco"><img src="assets/img/props/oficina.svg" alt="" loading="lazy" width="1200" height="800"></span>
+        <span class="zona__texto"><strong>Oaxaca de Juárez</strong><span>Centro Histórico y Reforma · <span data-conteo-zona="Oaxaca de Juárez">—</span></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CÓMO FUNCIONA ==================== -->
+<section class="seccion seccion--arena">
+  <div class="contenedor">
+    <div class="seccion__cabeza">
+      <div>
+        <span class="antetitulo">Cómo funciona</span>
+        <h2>De la búsqueda a las llaves</h2>
+      </div>
+    </div>
+    <div class="pasos">
+      <article class="paso">
+        <h3>Busca y filtra</h3>
+        <p>Filtra por zona, precio, recámaras y amenidades. Guarda las que te gusten para compararlas después.</p>
+      </article>
+      <article class="paso">
+        <h3>Contacta al asesor</h3>
+        <p>Cada ficha tiene asesor con nombre y WhatsApp directo. Sin formularios que nadie responde.</p>
+      </article>
+      <article class="paso">
+        <h3>Visita la propiedad</h3>
+        <p>Agendamos la visita sin costo y te acompañamos. Si vienes de fuera, hacemos videollamada en sitio.</p>
+      </article>
+      <article class="paso">
+        <h3>Cierra con respaldo</h3>
+        <p>Revisión de escrituras, avalúo y notaría acompañada antes de cualquier anticipo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONFIANZA ==================== -->
+<section class="seccion seccion--blanca">
+  <div class="contenedor">
+    <div class="seccion__cabeza">
+      <div>
+        <span class="antetitulo">Por qué OAXAF</span>
+        <h2>Comprar en Oaxaca sin sustos</h2>
+        <p>La mayor parte de los problemas en la costa vienen del papel, no del inmueble. Por eso revisamos primero.</p>
+      </div>
+    </div>
+    <div class="pasos">
+      <article class="paso">
+        <h3>Régimen de propiedad claro</h3>
+        <p>Distinguimos pequeña propiedad, terreno comunal y ejidal, y lo decimos en la ficha antes de que preguntes.</p>
+      </article>
+      <article class="paso">
+        <h3>Medidas verificadas</h3>
+        <p>Los terrenos publicados traen medidas de levantamiento topográfico, no del dicho del vendedor.</p>
+      </article>
+      <article class="paso">
+        <h3>Asesores de la zona</h3>
+        <p>Quien te atiende vive donde está la propiedad y conoce el acceso, el agua y los vecinos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="franja">
+      <h2>¿Tienes una propiedad en Oaxaca?</h2>
+      <p>Publícala en OAXAF y llega a compradores de todo el país que ya están buscando en la costa y en los valles. Publicar la primera es gratis.</p>
+      <div class="franja__botones">
+        <a class="btn btn--sol" href="publicar.html">Publicar propiedad</a>
+        <a class="btn btn--blanco" href="https://wa.me/5219581234567" target="_blank" rel="noopener">Hablar con un asesor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__rejilla">
+      <div>
+        <img src="assets/img/logo-oaxaf-blanco.svg" alt="OAXAF" width="320" height="80">
+        <p>El marketplace inmobiliario de Oaxaca: costa, valles y sierra en un solo lugar. Propiedades verificadas y asesoría local.</p>
+      </div>
+      <div>
+        <h3>Buscar</h3>
+        <ul>
+          <li><a href="propiedades.html?operacion=venta">Casas en venta</a></li>
+          <li><a href="propiedades.html?operacion=renta">Casas en renta</a></li>
+          <li><a href="propiedades.html?tipo=terreno">Terrenos</a></li>
+          <li><a href="propiedades.html?tipo=departamento">Departamentos</a></li>
+          <li><a href="propiedades.html?operacion=preventa">Preventa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Zonas</h3>
+        <ul>
+          <li><a href="propiedades.html?ciudad=Puerto+Escondido">Puerto Escondido</a></li>
+          <li><a href="propiedades.html?ciudad=Huatulco">Huatulco</a></li>
+          <li><a href="propiedades.html?ciudad=Mazunte">Mazunte</a></li>
+          <li><a href="propiedades.html?ciudad=Oaxaca+de+Ju%C3%A1rez">Oaxaca de Juárez</a></li>
+          <li><a href="propiedades.html?ciudad=Colotepec">Colotepec</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="https://wa.me/5219581234567" target="_blank" rel="noopener">WhatsApp +52 958 123 4567</a></li>
+          <li><a href="mailto:hola@oaxaf.mx">hola@oaxaf.mx</a></li>
+          <li><a href="publicar.html">Publicar una propiedad</a></li>
+          <li><a href="favoritos.html">Mis guardados</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <span>&copy; <span data-anio>2026</span> OAXAF. Todos los derechos reservados.</span>
+      <span>Puerto Escondido · Huatulco · Oaxaca de Juárez</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/5219581234567" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a9.9 9.9 0 0 0 4.88 1.25h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.04-5.16-2.92-7.04A9.88 9.88 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.25-8.25a8.2 8.2 0 0 1 5.83 2.42 8.2 8.2 0 0 1 2.41 5.84c0 4.55-3.7 8.22-8.25 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.58.26 1.04.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></a>
+
+<script src="assets/js/datos.js"></script>
+<script defer src="assets/js/oaxaf.js"></script>
+</body>
+</html>

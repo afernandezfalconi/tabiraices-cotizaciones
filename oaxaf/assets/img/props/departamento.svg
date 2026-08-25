@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Ilustración de la propiedad">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CFEDF6"/><stop offset="1" stop-color="#E8F6FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#cielo)"/>
+  <circle cx="985" cy="150" r="62" fill="#FFD758" opacity=".9"/>
+  <path d="M0 640h1200v160H0z" fill="#FCE59A"/>
+  <rect x="330" y="180" width="240" height="460" rx="14" fill="#fff"/>
+  <rect x="600" y="280" width="280" height="360" rx="14" fill="#fff" opacity=".92"/>
+  <g fill="#2BBBD7">
+    <rect x="366" y="222" width="72" height="72" rx="8"/><rect x="462" y="222" width="72" height="72" rx="8"/>
+    <rect x="366" y="330" width="72" height="72" rx="8"/><rect x="462" y="330" width="72" height="72" rx="8"/>
+    <rect x="366" y="438" width="72" height="72" rx="8"/><rect x="462" y="438" width="72" height="72" rx="8"/>
+    <rect x="640" y="330" width="80" height="72" rx="8"/><rect x="756" y="330" width="80" height="72" rx="8"/>
+    <rect x="640" y="440" width="80" height="72" rx="8"/><rect x="756" y="440" width="80" height="72" rx="8"/>
+  </g>
+  <rect x="410" y="540" width="80" height="100" rx="8" fill="#218DAE"/>
+</svg>

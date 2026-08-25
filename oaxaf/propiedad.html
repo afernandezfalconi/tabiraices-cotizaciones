@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de propiedad | OAXAF</title>
+<meta name="description" content="Detalle de la propiedad: precio, superficie, amenidades, ubicación y contacto directo con el asesor responsable.">
+<meta name="theme-color" content="#0B3C4E">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="canonical" href="https://oaxaf.pages.dev/propiedad.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OAXAF">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Ficha de propiedad | OAXAF">
+<meta property="og:description" content="Detalle de la propiedad: precio, superficie, amenidades, ubicación y contacto directo con el asesor responsable.">
+<meta property="og:url" content="https://oaxaf.pages.dev/propiedad.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/oaxaf.css">
+</head>
+<body data-pagina="propiedad">
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="cabecera__logo" href="index.html">
+      <img src="assets/img/logo-oaxaf-blanco.svg" alt="OAXAF" width="320" height="80">
+      <span class="cabecera__sede">Marketplace inmobiliario de Oaxaca</span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="propiedades.html">Propiedades</a>
+        <a href="propiedades.html?operacion=venta">Comprar</a>
+        <a href="propiedades.html?operacion=renta">Rentar</a>
+        <a href="publicar.html">Publicar</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <a class="fav-enlace" href="favoritos.html" aria-label="Propiedades guardadas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.4 12 20 12 20Z"/></svg>
+        <span class="fav-conteo" data-fav-conteo aria-hidden="true">0</span>
+      </a>
+      <a class="btn btn--sol btn--sm" href="publicar.html">Publicar</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu-movil" id="menu-movil">
+    <nav class="contenedor" aria-label="Principal móvil">
+        <a href="index.html">Inicio</a>
+        <a href="propiedades.html">Propiedades</a>
+        <a href="propiedades.html?operacion=venta">Comprar</a>
+        <a href="propiedades.html?operacion=renta">Rentar</a>
+        <a href="favoritos.html">Guardados</a>
+      <a class="btn btn--sol" href="publicar.html">Publicar propiedad</a>
+    </nav>
+  </div>
+</header>
+
+<main class="contenedor">
+  <nav class="migas" aria-label="Ruta">
+    <a href="index.html">Inicio</a> <span>/</span>
+    <a href="propiedades.html">Propiedades</a> <span>/</span>
+    <span id="miga-actual">Ficha</span>
+  </nav>
+
+  <section class="galeria" aria-label="Fotos de la propiedad">
+    <div class="galeria__principal" id="foto-principal"></div>
+    <div class="galeria__lado" id="miniaturas"></div>
+  </section>
+
+  <div class="detalle" id="detalle">
+    <div id="cuerpo-detalle"></div>
+    <aside class="panel-asesor" id="panel-asesor" aria-label="Contacto del asesor"></aside>
+  </div>
+
+  <section class="seccion" style="padding-top:0">
+    <div class="seccion__cabeza">
+      <div>
+        <span class="antetitulo">También te puede interesar</span>
+        <h2>Propiedades similares</h2>
+      </div>
+    </div>
+    <div class="rejilla" id="similares"></div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__rejilla">
+      <div>
+        <img src="assets/img/logo-oaxaf-blanco.svg" alt="OAXAF" width="320" height="80">
+        <p>El marketplace inmobiliario de Oaxaca: costa, valles y sierra en un solo lugar. Propiedades verificadas y asesoría local.</p>
+      </div>
+      <div>
+        <h3>Buscar</h3>
+        <ul>
+          <li><a href="propiedades.html?operacion=venta">Casas en venta</a></li>
+          <li><a href="propiedades.html?operacion=renta">Casas en renta</a></li>
+          <li><a href="propiedades.html?tipo=terreno">Terrenos</a></li>
+          <li><a href="propiedades.html?tipo=departamento">Departamentos</a></li>
+          <li><a href="propiedades.html?operacion=preventa">Preventa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Zonas</h3>
+        <ul>
+          <li><a href="propiedades.html?ciudad=Puerto+Escondido">Puerto Escondido</a></li>
+          <li><a href="propiedades.html?ciudad=Huatulco">Huatulco</a></li>
+          <li><a href="propiedades.html?ciudad=Mazunte">Mazunte</a></li>
+          <li><a href="propiedades.html?ciudad=Oaxaca+de+Ju%C3%A1rez">Oaxaca de Juárez</a></li>
+          <li><a href="propiedades.html?ciudad=Colotepec">Colotepec</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="https://wa.me/5219581234567" target="_blank" rel="noopener">WhatsApp +52 958 123 4567</a></li>
+          <li><a href="mailto:hola@oaxaf.mx">hola@oaxaf.mx</a></li>
+          <li><a href="publicar.html">Publicar una propiedad</a></li>
+          <li><a href="favoritos.html">Mis guardados</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <span>&copy; <span data-anio>2026</span> OAXAF. Todos los derechos reservados.</span>
+      <span>Puerto Escondido · Huatulco · Oaxaca de Juárez</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/5219581234567" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a9.9 9.9 0 0 0 4.88 1.25h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.04-5.16-2.92-7.04A9.88 9.88 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.25-8.25a8.2 8.2 0 0 1 5.83 2.42 8.2 8.2 0 0 1 2.41 5.84c0 4.55-3.7 8.22-8.25 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.58.26 1.04.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></a>
+
+<script src="assets/js/datos.js"></script>
+<script defer src="assets/js/oaxaf.js"></script>
+</body>
+</html>

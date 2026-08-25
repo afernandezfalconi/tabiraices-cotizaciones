@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-label="OAXAF">
+  <!-- Logotipo PROVISIONAL. Reemplazar este archivo por el definitivo
+       manteniendo el mismo nombre y una proporción ~4:1. -->
+  <defs>
+    <linearGradient id="oxMar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2BBBD7"/>
+      <stop offset="1" stop-color="#218DAE"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <!-- Isotipo: techo sobre ola -->
+    <path d="M14 38 L38 16 L62 38" fill="none" stroke="url(#oxMar)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 40v14h28V40" fill="none" stroke="#218DAE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 62c7 0 7-6 14-6s7 6 14 6 7-6 14-6 7 6 14 6" fill="none" stroke="#FFD758" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="84" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" letter-spacing="2" fill="#0F4A5F">OAX<tspan fill="#218DAE">A</tspan><tspan fill="#FFD758" stroke="#0F4A5F" stroke-width="1">F</tspan></text>
+</svg>
